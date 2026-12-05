@@ -4,6 +4,7 @@ import { StickyNotebookBar } from "@/components/ui/notebook-elements";
 import HeroNotebook from "@/components/sections/HeroNotebook";
 import AboutMe from "@/components/sections/AboutMe";
 import TechnicalSkills from "@/components/sections/TechnicalSkills";
+import GithubHeatmap from "@/components/sections/GithubHeatmap";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
@@ -27,6 +28,7 @@ export default function Home() {
       <HeroNotebook modelSrc={modelSrc} />
       <AboutMe />
       <TechnicalSkills />
+      <GithubHeatmap />
       <FeaturedProjects />
       <Achievements />
       <Contact />

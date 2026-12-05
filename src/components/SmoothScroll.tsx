@@ -18,6 +18,26 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
+    const syncLockState = () => {
+      const lenis = lenisRef.current?.lenis;
+      if (!lenis) return;
+      const locked = document.documentElement.hasAttribute("data-scroll-locked");
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    const observer = new MutationObserver(syncLockState);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-scroll-locked"],
+    });
+
+    // Apply initial lock state once Lenis mounts
+    const initTimer = window.setTimeout(syncLockState, 0);
+
     const lenis = lenisRef.current?.lenis;
     const handleScroll = () => {
       ScrollTrigger.update();
@@ -28,6 +48,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
 
     return () => {
+      window.clearTimeout(initTimer);
+      observer.disconnect();
       gsap.ticker.remove(update);
       if (lenis) {
         lenis.off("scroll", handleScroll);

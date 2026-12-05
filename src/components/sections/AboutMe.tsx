@@ -109,7 +109,8 @@ export default function AboutMe() {
         label="WHO AM I"
         title={
           <>
-            Product <NotebookHighlight>Engineer</NotebookHighlight> &amp; UI Craftsman.
+            Product <NotebookHighlight>Engineer</NotebookHighlight>{" "}
+            &amp; UI Craftsman.
           </>
         }
         note="Based in India, working remotely worldwide. Turning ideas into fast, tactile, and memorable web products."

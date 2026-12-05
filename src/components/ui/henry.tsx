@@ -209,6 +209,8 @@ export interface HenryProps {
   grain?: number
   /** Force reduced motion on or off. Defaults to the user's `prefers-reduced-motion` setting. */
   reducedMotion?: boolean
+  /** Lock page scrolling on mobile & desktop until the hero intro animations finish. Default true. */
+  lockScrollUntilReady?: boolean
   /** Extra classes for the root element. */
   className?: string
 }
@@ -463,6 +465,16 @@ const HENRY_CSS = `
   left: 0;
   margin-bottom: clamp(12px, 3dvh, 32px);
   font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem);
+}
+
+@media (max-width: 639px) {
+  .nb-greeting-intro {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: max-content;
+    height: max-content;
+  }
 }
 
 .nb-caret {
@@ -2055,9 +2067,12 @@ export function Henry({
   timing,
   grain = 0.45,
   reducedMotion,
+  lockScrollUntilReady = true,
   className
 }: HenryProps) {
   const [typed, setTyped] = useState(false)
+  const [copyDone, setCopyDone] = useState(false)
+  const [failsafeUnlocked, setFailsafeUnlocked] = useState(false)
 
   // Kept here rather than in the video: below laptop size the video unmounts, and coming back must not replay it
   const [sketchIntroDone, setSketchIntroDone] = useState(false)
@@ -2101,6 +2116,78 @@ export function Henry({
   // With reduced motion, or no greeting, there is no typing: the greeting starts in the nav
   const docked = typed || reduce || !greeting
 
+  // Track when the hero copy lines finish revealing after docking
+  useEffect(() => {
+    if (!docked || reduce) return
+    const ms = Math.max(0, (cfg.timing.content + 4 * cfg.timing.stagger + cfg.timing.reveal) * 1000)
+    const t = window.setTimeout(() => setCopyDone(true), ms)
+    return () => window.clearTimeout(t)
+  }, [docked, reduce, cfg.timing.content, cfg.timing.stagger, cfg.timing.reveal])
+
+  // Safety failsafe so scroll can never stay stuck if a tab was backgrounded
+  useEffect(() => {
+    const t = window.setTimeout(() => setFailsafeUnlocked(true), 7000)
+    return () => window.clearTimeout(t)
+  }, [])
+
+  const introUnlocked =
+    !lockScrollUntilReady ||
+    reduce ||
+    failsafeUnlocked ||
+    (docked && copyDone && (!showSketch || sketchIntroDone))
+
+  // Lock native + Lenis scrolling across phone and desktop until introUnlocked becomes true
+  useEffect(() => {
+    const html = document.documentElement
+    const body = document.body
+
+    if (introUnlocked) {
+      html.removeAttribute('data-scroll-locked')
+      return
+    }
+
+    window.scrollTo(0, 0)
+    html.setAttribute('data-scroll-locked', 'true')
+
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    const prevHtmlTouch = html.style.touchAction
+    const prevBodyTouch = body.style.touchAction
+
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    html.style.touchAction = 'none'
+    body.style.touchAction = 'none'
+
+    const preventScroll = (e: Event) => {
+      e.preventDefault()
+    }
+
+    const preventKeys = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
+        const target = e.target as Element | null
+        if (!target?.closest('input, textarea, select, [contenteditable="true"]')) {
+          e.preventDefault()
+        }
+      }
+    }
+
+    window.addEventListener('wheel', preventScroll, { passive: false })
+    window.addEventListener('touchmove', preventScroll, { passive: false })
+    window.addEventListener('keydown', preventKeys)
+
+    return () => {
+      html.removeAttribute('data-scroll-locked')
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+      html.style.touchAction = prevHtmlTouch
+      body.style.touchAction = prevBodyTouch
+      window.removeEventListener('wheel', preventScroll)
+      window.removeEventListener('touchmove', preventScroll)
+      window.removeEventListener('keydown', preventKeys)
+    }
+  }, [introUnlocked])
+
   // The dials the stylesheet reads, handed over once here so it never repeats a number
   const dialVars = {
     '--nb-grain': grain,
@@ -2135,7 +2222,7 @@ export function Henry({
               style={dialVars}
               data-docked={docked ? '' : undefined}
               data-pixel-cursor={finePointer ? '' : undefined}
-              className='nb-paper relative isolate flex w-full flex-col overflow-clip lg:h-dvh lg:min-h-160'
+              className='nb-paper relative isolate flex min-h-dvh w-full flex-col overflow-clip lg:h-dvh lg:min-h-160'
             >
               {showSketch && (
                 <SketchVideo
@@ -2159,6 +2246,17 @@ export function Henry({
                   secondaryAction={secondaryAction}
                 />
               </LayoutGroup>
+
+              <div className='nb-gutter nb-enter mt-auto pb-7 pt-2 lg:hidden' style={order(5)}>
+                <a
+                  href='#about'
+                  style={{ pointerEvents: introUnlocked ? 'auto' : 'none' }}
+                  className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[#a27b54]'
+                >
+                  <span>Scroll to explore</span>
+                  <span aria-hidden>↓</span>
+                </a>
+              </div>
 
               {finePointer && <PixelCursor areaRef={sectionRef} />}
             </section>
