@@ -1,8 +1,14 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Trophy, Award, Star, ExternalLink, Zap } from "lucide-react";
-import Magnetic from "../Magnetic";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Award, Trophy, Zap } from "lucide-react";
+import {
+  NotebookHighlight,
+  NotebookSectionHeader,
+} from "@/components/ui/notebook-elements";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const ACHIEVEMENTS = [
   {
@@ -12,9 +18,10 @@ const ACHIEVEMENTS = [
     desc: "Secured 1st Runner-Up among 90+ teams at G H Raisoni College. Developed NyayMitra, an AI Legal platform, winning ₹25,000 scholarship, cash, and headphones.",
     image: "/images/codeleague.jpeg",
     icon: Trophy,
-    color: "bg-[#FFE234]",
+    chip: "bg-[#efdfbf]",
+    dot: "bg-[#c99a45]",
     aspect: "aspect-[16/10]",
-    span: "md:col-span-8"
+    span: "md:col-span-8",
   },
   {
     title: "Tech-Xion",
@@ -23,9 +30,10 @@ const ACHIEVEMENTS = [
     desc: "Team OverClocked brought home the gold at Tech-Xion, showcasing high-speed innovation and system optimization.",
     slides: ["/images/Tech-Xion.jpeg", "/images/Tech-Xion%20trophy.jpeg"],
     icon: Award,
-    color: "bg-[#00E5FF]",
+    chip: "bg-[#f0cfc6]",
+    dot: "bg-[#cf5f4c]",
     aspect: "aspect-square",
-    span: "md:col-span-4"
+    span: "md:col-span-4",
   },
   {
     title: "Hackbyte 4.0",
@@ -34,230 +42,147 @@ const ACHIEVEMENTS = [
     desc: "Honored for competing and excelling in the SpacetimeDB track among a selective group of 40 specialized developers.",
     image: "/images/hackbyte.jpeg",
     icon: Zap,
-    color: "bg-[#FF3CAC]",
+    chip: "bg-[#d6dcdf]",
+    dot: "bg-[#6f7d86]",
     aspect: "aspect-square",
-    span: "md:col-span-4"
+    span: "md:col-span-4",
   },
 ];
 
 export default function Achievements() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
   return (
-    <section id="achievements" ref={sectionRef} className="relative py-12 md:py-20 lg:py-24 overflow-hidden bg-[#050505]">
-      
-      {/* ── Section separator ── */}
-      <div className="pop-divider absolute top-0 left-0 right-0 opacity-10" />
+    <section
+      id="achievements"
+      className="nb-page-gutter relative z-10 py-10 md:py-14"
+    >
+      <div className="nb-section-rule mb-8 md:mb-10" />
 
-      {/* Atmospheric Glow */}
-      <div className="absolute w-[800px] h-[800px] bg-[#FFE234]/[0.05] rounded-full blur-[180px] pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      <NotebookSectionHeader
+        index="04"
+        label="HALL OF FAME"
+        title={
+          <>
+            Recent wins &amp; <NotebookHighlight>milestones</NotebookHighlight>.
+          </>
+        }
+        note="Hackathons, podium finishes, and field-tested engineering sprints."
+      />
 
-      <div className="max-w-[1500px] mx-auto px-8 sm:px-12 md:px-14 lg:px-16 xl:px-20 relative z-10">
-        
-        {/* ── Header ── */}
-        <div className="mb-20">
-          <div className="w-fit px-6 py-2 bg-[#FF3CAC] border-[4px] border-black rounded-full shadow-[6px_6px_0_0_#000] rotate-[-1deg] mb-10 whitespace-nowrap">
-            <span className="text-sm font-black tracking-[0.2em] uppercase text-black block">
-              HALL OF FAME 🏆
-            </span>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+        {ACHIEVEMENTS.map((item, i) => (
+          <AchievementCard key={item.title} item={item} index={i} />
+        ))}
+
+        {/* Summary Stamp Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT }}
+          className="nb-card relative flex min-h-[260px] flex-col justify-between p-8 sm:p-10 md:col-span-8"
+        >
+          <div className="flex items-center justify-between text-xs uppercase tracking-[0.12em] text-[#a27b54]">
+            <span>OVERALL TRACK RECORD</span>
+            <span>MTR.REF_092</span>
           </div>
-          <div className="space-y-1">
-            {["Recent wins", "& milestones."].map((line, i) => (
-              <div key={i} className="mask-line overflow-hidden">
-                <motion.h2
-                  initial={{ y: 50, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.8, delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                  className="text-4xl md:text-6xl lg:text-[5.5rem] font-black leading-[0.9] tracking-tight uppercase"
-                  style={{ 
-                    fontFamily: "'Fredoka', sans-serif",
-                    WebkitTextStroke: "2px white",
-                    textShadow: "10px 10px 0 black"
-                  }}
-                >
-                  {line}
-                </motion.h2>
-              </div>
-            ))}
+
+          <div className="my-6 space-y-4">
+            <p className="text-3xl font-bold tracking-tight text-[#1f1b16] sm:text-5xl">
+              3x <NotebookHighlight>Hackathons</NotebookHighlight>
+            </p>
+            <div className="nb-section-rule" />
+            <p className="text-2xl font-bold tracking-tight text-[#4b433a] sm:text-4xl">
+              6x Grand Finalists
+            </p>
           </div>
-        </div>
 
-        {/* ── Bento Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            {ACHIEVEMENTS.map((item, i) => (
-                <AchievementCard key={i} item={item} i={i} />
-            ))}
-
-            {/* Core Stat Module in the empty space */}
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                className="md:col-span-8 relative flex items-center justify-center p-12 notch-card border-[4px] border-black bg-[#FFE234] shadow-[12px_12px_0_0_#000] min-h-[300px] group overflow-hidden"
-            >
-                {/* Background Pattern */}
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000_2px,transparent_2px)] bg-[length:12px_12px]" />
-                
-                <div className="relative z-10 text-center w-full">
-                    <h2 className="inline-flex flex-col items-start text-left text-4xl md:text-6xl lg:text-7xl font-black text-black uppercase leading-tight italic" style={{ fontFamily: "'Fredoka', sans-serif" }}>
-                        <div>3x Hackathons <span className="inline-block group-hover:rotate-12 transition-transform">🏆</span></div>
-                        <div className="w-full h-2 bg-black my-6 rounded-full" />
-                        <div className="text-black/50">6x Grand Finalists</div>
-                    </h2>
-                </div>
-
-                {/* Corner Accents */}
-                <div className="absolute top-6 left-6 text-black/20 font-mono font-black text-xs uppercase tracking-widest">
-                    Overall Track Record
-                </div>
-                <div className="absolute bottom-6 right-6 text-black/20 font-mono font-black text-xs uppercase tracking-widest">
-                    MTR.REF_092
-                </div>
-            </motion.div>
-        </div>
-
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.1em] text-[#4b433a]">
+            <span className="h-2 w-2 rounded-full bg-[#5a9a4e]" />
+            <span>Verified competition history — 2024 to 2026</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
 }
 
-function AchievementCard({ item, i }: { item: any; i: number }) {
-    const cardRef = useRef<HTMLDivElement>(null);
-    const [currentSlide, setCurrentSlide] = useState(0);
+function AchievementCard({
+  item,
+  index,
+}: {
+  item: (typeof ACHIEVEMENTS)[number];
+  index: number;
+}) {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const Icon = item.icon;
 
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const mouseXSpring = useSpring(x);
-    const mouseYSpring = useSpring(y);
-
-    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [10, -10]);
-    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-10, 10]);
-
-    useEffect(() => {
-        if (item.slides && item.slides.length > 1) {
-            const timer = setInterval(() => {
-                setCurrentSlide((prev) => (prev + 1) % item.slides.length);
-            }, 3000);
-            return () => clearInterval(timer);
-        }
-    }, [item.slides]);
-
-    function handleMouseMove(event: React.MouseEvent) {
-        if (!cardRef.current) return;
-        const rect = cardRef.current.getBoundingClientRect();
-        const mouseX = event.clientX - rect.left;
-        const mouseY = event.clientY - rect.top;
-        x.set(mouseX / rect.width - 0.5);
-        y.set(mouseY / rect.height - 0.5);
+  useEffect(() => {
+    if (item.slides && item.slides.length > 1) {
+      const timer = setInterval(() => {
+        setCurrentSlide((prev) => (prev + 1) % item.slides!.length);
+      }, 3200);
+      return () => clearInterval(timer);
     }
+  }, [item.slides]);
 
-    function handleMouseLeave() {
-        x.set(0);
-        y.set(0);
-    }
-    
-    return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: i * 0.1, duration: 0.6 }}
-            viewport={{ once: true }}
-            className={`${item.span} group relative perspective-1000`}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-        >
-            {/* ── Floating 'WIN' Sticker ── */}
-            <motion.div 
-                style={{ 
-                    x: useTransform(mouseXSpring, [-0.5, 0.5], [-20, 20]),
-                    y: useTransform(mouseYSpring, [-0.5, 0.5], [-20, 20]),
-                    rotate: -12
-                }}
-                className="absolute -top-6 -left-4 z-30 w-16 h-16 bg-[#39FF14] border-[3px] border-black rounded-full shadow-[4px_4px_0_0_#000] flex items-center justify-center font-black text-black text-xs scale-0 group-hover:scale-100 transition-transform duration-300 pointer-events-none"
-            >
-                TOP!
-            </motion.div>
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: EASE_OUT }}
+      className={`${item.span} nb-card group flex flex-col overflow-hidden p-4 sm:p-5`}
+    >
+      {/* Top Meta */}
+      <div className="mb-3 flex items-center justify-between gap-2 text-xs">
+        <span className={`nb-chip ${item.chip}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${item.dot}`} />
+          <span className="font-bold uppercase tracking-wider">{item.category}</span>
+        </span>
+        <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.1em] text-[#a27b54]">
+          <Icon className="h-3.5 w-3.5" strokeWidth={1.8} />
+          {item.date}
+        </span>
+      </div>
 
-            {/* Shadow Layer */}
-            <div className="absolute inset-0 bg-black notch-card translate-x-2 translate-y-2 opacity-50" />
+      {/* Framed Photo */}
+      <div
+        className={`relative ${item.aspect} w-full overflow-hidden rounded-[2px] border border-[#1f1b16]/15 bg-[#ece4d6]`}
+      >
+        {item.slides ? (
+          <div className="absolute inset-0">
+            {item.slides.map((slide, sIdx) => (
+              <motion.img
+                key={slide}
+                src={slide}
+                alt={`${item.title} photo ${sIdx + 1}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: sIdx === currentSlide ? 1 : 0 }}
+                transition={{ duration: 0.9, ease: "easeInOut" }}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            ))}
+          </div>
+        ) : (
+          <img
+            src={item.image}
+            alt={item.title}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        )}
+      </div>
 
-            <motion.div 
-                ref={cardRef}
-                style={{ rotateX, rotateY }}
-                className="relative notch-card h-full bg-[#111] border-[4px] border-black overflow-hidden flex flex-col group/card transition-all duration-300"
-            >
-                {/* Decorative Rivets */}
-                <div className="absolute top-4 left-4 w-2 h-2 bg-white/20 rounded-full z-40 border-[1px] border-white/30" />
-                <div className="absolute top-4 right-4 w-2 h-2 bg-white/20 rounded-full z-40 border-[1px] border-white/30" />
-                
-                {/* Image Section */}
-                <div className={`relative ${item.aspect} w-full overflow-hidden bg-[#181818] border-b-[4px] border-black`}>
-                    
-                    {/* Render Image or Slideshow */}
-                    {item.slides ? (
-                        <div className="absolute inset-0">
-                            {item.slides.map((slide: string, index: number) => (
-                                <motion.img
-                                    key={slide}
-                                    src={slide}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: index === currentSlide ? 1 : 0 }}
-                                    transition={{ duration: 1, ease: "easeInOut" }}
-                                    className="absolute inset-0 w-full h-full object-cover group-hover/card:scale-110 transition-all duration-700"
-                                />
-                            ))}
-                        </div>
-                    ) : (
-                        <img 
-                            src={item.image} 
-                            alt={item.title} 
-                            className="w-full h-full object-cover group-hover/card:scale-110 transition-all duration-700" 
-                        />
-                    )}
-                    
-                    {/* Holographic Shine Overlay */}
-                    <motion.div 
-                        style={{ 
-                            left: useTransform(mouseXSpring, [-0.5, 0.5], ["-50%", "150%"]),
-                            top: useTransform(mouseYSpring, [-0.5, 0.5], ["-50%", "150%"]),
-                            background: "linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.2) 45%, rgba(0,229,255,0.1) 50%, rgba(255,60,172,0.1) 55%, transparent 100%)" 
-                        }}
-                        className="absolute inset-0 opacity-0 group-hover/card:opacity-100 pointer-events-none transition-opacity duration-300 z-20"
-                    />
-
-                    {/* Halftone Overlay */}
-                    <div className="absolute inset-0 opacity-0 group-hover/card:opacity-[0.1] pointer-events-none bg-[radial-gradient(#fff_1.5px,transparent_1.5px)] bg-[length:6px_6px] transition-opacity duration-300" />
-
-                    {/* Overlay Label */}
-                    <div className="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 bg-black border-[2px] border-white/20 rounded-full z-20">
-                        <span className="w-2 h-2 rounded-full bg-[#39FF14] animate-pulse" />
-                        <span className="text-[10px] font-black uppercase tracking-widest text-white">{item.category}</span>
-                    </div>
-
-                    <div className="absolute top-6 right-6 px-4 py-2 bg-white border-[2px] border-black rounded-xl shadow-[4px_4px_0_0_#000] z-20 rotate-3">
-                         <span className="text-xs font-black text-black">{item.date}</span>
-                    </div>
-                </div>
-
-                {/* Content Section */}
-                <div className="px-5 md:px-12 py-6 md:py-10 flex flex-col justify-between flex-1 relative bg-gradient-to-b from-[#111] to-[#0a0a0a]">
-                    <div className="relative z-10">
-                        <h3 className="text-2xl font-black text-white uppercase tracking-tight mb-4 italic group-hover/card:text-[#FFE234] transition-colors" style={{ fontFamily: "'Fredoka', sans-serif" }}>
-                            {item.title}
-                        </h3>
-                        <p className="text-white/50 text-base leading-relaxed font-medium">
-                            {item.desc}
-                        </p>
-                    </div>
-
-                    {/* Industrial Bolt Accent */}
-                    <div className="mt-8 flex items-center gap-3">
-                        <div className="flex-1 h-px bg-white/10" />
-                        <div className="w-2 h-2 rounded-full bg-white/20 border border-white/10" />
-                        <div className="w-2 h-2 rounded-full bg-white/20 border border-white/10" />
-                    </div>
-                </div>
-            </motion.div>
-        </motion.div>
-    );
+      {/* Caption */}
+      <div className="flex flex-1 flex-col justify-between pt-5">
+        <div>
+          <h3 className="mb-2 text-xl font-bold text-[#1f1b16]">
+            {item.title}
+          </h3>
+          <p className="text-sm leading-relaxed text-[#4b433a]">
+            {item.desc}
+          </p>
+        </div>
+      </div>
+    </motion.article>
+  );
 }
