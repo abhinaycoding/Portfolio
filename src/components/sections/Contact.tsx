@@ -199,7 +199,7 @@ export default function Contact() {
       <footer className="mt-12 border-t border-[#cbc1b2] pt-6">
         <div className="flex flex-col items-start justify-between gap-4 text-xs text-[#4b433a] sm:flex-row sm:items-center">
           <p className="uppercase tracking-[0.12em]">
-            © {currentYear} Abhinay Nachankar — Notebook Edition.
+            © {currentYear} Abhinay Nachankar.
           </p>
           <div className="flex items-center gap-6">
             <span className="hidden sm:inline text-[#a27b54]">

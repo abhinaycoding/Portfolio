@@ -3,96 +3,92 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Atom,
-  Triangle,
-  DraftingCompass,
-  Wind,
-  Zap,
-  ShieldCheck,
-  Database,
-  Box,
-  CreditCard,
-  Code2,
-  Globe,
-  Link,
-  RotateCcw,
-  Smartphone,
-} from "lucide-react";
-import {
   NotebookHighlight,
   NotebookSectionHeader,
 } from "@/components/ui/notebook-elements";
+import { TechLogo } from "@/components/ui/tech-logos";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const STACK = [
   {
-    category: "Frontend",
+    code: "01",
+    category: "Frontend Development",
+    short: "01 Frontend",
     chip: "bg-[#efdfbf]",
     dot: "bg-[#c99a45]",
     items: [
-      {
-        name: "React",
-        icon: Atom,
-        proficiency: 95,
-        featured: true,
-        description: "Component-driven UI architecture & state management.",
-      },
-      { name: "Next.js", icon: Triangle, proficiency: 92, featured: false },
-      { name: "JavaScript", icon: Code2, proficiency: 94, featured: false },
-      { name: "TypeScript", icon: ShieldCheck, proficiency: 88, featured: false },
-      { name: "Tailwind CSS", icon: Wind, proficiency: 95, featured: false },
-      {
-        name: "Responsive UI",
-        icon: Smartphone,
-        proficiency: 96,
-        featured: true,
-        description: "Fluid, mobile-first design systems across all devices.",
-      },
-      { name: "Animations", icon: Zap, proficiency: 90, featured: false },
-      { name: "GSAP", icon: DraftingCompass, proficiency: 85, featured: false },
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GSAP",
+      "shadcn/ui",
     ],
   },
   {
-    category: "Product & Integration",
+    code: "02",
+    category: "Backend Development",
+    short: "02 Backend",
     chip: "bg-[#f0cfc6]",
     dot: "bg-[#cf5f4c]",
     items: [
-      {
-        name: "Firebase Auth",
-        icon: ShieldCheck,
-        proficiency: 90,
-        featured: true,
-        description: "Secure user authentication & session management.",
-      },
-      { name: "Firestore", icon: Database, proficiency: 88, featured: false },
-      { name: "API Integration", icon: Link, proficiency: 92, featured: false },
-      { name: "Payment Flows", icon: CreditCard, proficiency: 85, featured: false },
-      {
-        name: "AI Workflows",
-        icon: Zap,
-        proficiency: 82,
-        featured: true,
-        description: "Automated AI toolchains & intelligent feature integration.",
-      },
-      { name: "SaaS Features", icon: Box, proficiency: 88, featured: false },
-      { name: "Iteration", icon: RotateCcw, proficiency: 90, featured: false },
+      "Node.js",
+      "Express.js",
+      "Firebase Authentication",
+      "Firestore",
+      "Supabase",
+      "REST APIs",
+      "PostgreSQL",
     ],
   },
   {
-    category: "Tools",
+    code: "03",
+    category: "Cloud & Deployment",
+    short: "03 Cloud",
     chip: "bg-[#d6dcdf]",
     dot: "bg-[#6f7d86]",
     items: [
-      {
-        name: "GitHub",
-        icon: Code2,
-        proficiency: 92,
-        featured: true,
-        description: "Version control & collaborative engineering workflows.",
-      },
-      { name: "Vercel", icon: Globe, proficiency: 95, featured: false },
-      { name: "AI Dev", icon: Zap, proficiency: 90, featured: false },
+      "Firebase",
+      "Vercel",
+      "Google Cloud Platform",
+      "GitHub Pages",
+    ],
+  },
+  {
+    code: "04",
+    category: "Tools & Workflow",
+    short: "04 Tools",
+    chip: "bg-[#dce8d5]",
+    dot: "bg-[#5a9a4e]",
+    items: [
+      "Git",
+      "GitHub",
+      "Figma",
+      "VS Code",
+      "Postman",
+      "Docker",
+      "Google Antigravity",
+      "Cursor",
+      "Remix IDE",
+    ],
+  },
+  {
+    code: "05",
+    category: "Web3 & Emerging Tech",
+    short: "05 Web3",
+    chip: "bg-[#e7ddf0]",
+    dot: "bg-[#8b6fa8]",
+    items: [
+      "Solidity",
+      "Ethereum",
+      "Smart Contracts",
+      "SpacetimeDB",
+      "Web3.js",
     ],
   },
 ];
@@ -104,9 +100,13 @@ const PRINCIPLES = [
   "Ship Fast",
 ];
 
+const TOTAL_COUNT = STACK.reduce((sum, group) => sum + group.items.length, 0);
+
 export default function TechnicalSkills() {
-  const [activeCategory, setActiveCategory] = useState(0);
-  const current = STACK[activeCategory];
+  // -1 = All categories, 0..4 = specific category
+  const [activeTab, setActiveTab] = useState<number>(0);
+
+  const visibleGroups = activeTab === -1 ? STACK : [STACK[activeTab]];
 
   return (
     <section
@@ -123,110 +123,111 @@ export default function TechnicalSkills() {
             Tools &amp; <NotebookHighlight>craft</NotebookHighlight> in daily use.
           </>
         }
-        note="Everything I reach for to ship responsive interfaces, clean integrations, and resilient web apps."
+        note="35 technologies across frontend, backend, cloud, workflow tooling, and Web3 systems."
       />
 
       {/* Category Tabs */}
       <div
         role="tablist"
         aria-label="Skill categories"
-        className="mb-10 flex flex-wrap items-center gap-3"
+        className="mb-8 flex flex-wrap items-center gap-2.5"
       >
         {STACK.map((group, idx) => {
-          const active = activeCategory === idx;
+          const active = activeTab === idx;
           return (
             <button
-              key={group.category}
+              key={group.code}
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setActiveCategory(idx)}
-              className={`inline-flex items-center gap-2.5 rounded-[2px] border px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors sm:text-sm ${
+              onClick={() => setActiveTab(idx)}
+              className={`inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
                 active
                   ? "border-[#1f1b16] bg-[#1f1b16] text-[#f1ebe1]"
                   : "border-[#1f1b16]/20 bg-[#faf6ee] text-[#1f1b16] hover:border-[#1f1b16]/45"
               }`}
             >
               <span className={`h-2 w-2 rounded-full ${group.dot}`} />
-              <span>{group.category}</span>
+              <span>{group.short}</span>
               <span className="opacity-60">({group.items.length})</span>
             </button>
           );
         })}
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === -1}
+          onClick={() => setActiveTab(-1)}
+          className={`inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
+            activeTab === -1
+              ? "border-[#1f1b16] bg-[#1f1b16] text-[#f1ebe1]"
+              : "border-[#1f1b16]/20 bg-[#faf6ee] text-[#1f1b16] hover:border-[#1f1b16]/45"
+          }`}
+        >
+          <span>All</span>
+          <span className="opacity-60">({TOTAL_COUNT})</span>
+        </button>
       </div>
 
-      {/* Skills Grid */}
+      {/* Pixel Icon Skills Grid */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, y: 12 }}
+          key={activeTab}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.28, ease: EASE_OUT }}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6"
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: EASE_OUT }}
+          className="space-y-8"
         >
-          {current.items.map((skill, i) => {
-            const Icon = skill.icon;
-            const isFeatured = skill.featured;
-            return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: i * 0.04, ease: EASE_OUT }}
-                className={`nb-card flex flex-col justify-between p-6 ${
-                  isFeatured ? "sm:col-span-2 lg:col-span-3" : "lg:col-span-2"
-                }`}
-              >
-                <div>
-                  <div className="mb-4 flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[#1f1b16]/15 ${current.chip}`}
-                      >
-                        <Icon className="h-5 w-5 text-[#1f1b16]" strokeWidth={1.75} />
-                      </span>
-                      <div>
-                        <h3 className="text-lg font-bold text-[#1f1b16]">
-                          {skill.name}
-                        </h3>
-                        <p className="text-[11px] uppercase tracking-[0.08em] text-[#a27b54]">
-                          {skill.proficiency > 90 ? "Expert" : "Proficient"}
-                        </p>
-                      </div>
-                    </div>
+          {visibleGroups.map((group) => (
+            <div key={group.code}>
+              <div className="mb-3.5 flex items-center justify-between text-xs uppercase tracking-[0.12em] text-[#a27b54]">
+                <span className="flex items-center gap-2">
+                  <span className={`h-2 w-2 rounded-full ${group.dot}`} />
+                  <span>
+                    {group.code} — {group.category}
+                  </span>
+                </span>
+                <span className="text-[#4b433a]">{group.items.length} ITEMS</span>
+              </div>
 
-                    <span className="text-xs font-bold text-[#4b433a]">
-                      {skill.proficiency}%
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                {group.items.map((name, i) => (
+                  <motion.div
+                    key={name}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: i * 0.025,
+                      ease: EASE_OUT,
+                    }}
+                    className="nb-card group flex items-center gap-3.5 p-3.5 sm:p-4"
+                  >
+                    <span
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#1f1b16]/15 bg-[#f1ebe1] transition-transform duration-200 group-hover:-translate-y-0.5"
+                    >
+                      <TechLogo name={name} className="h-6 w-6" />
                     </span>
-                  </div>
-
-                  {isFeatured && skill.description && (
-                    <p className="mb-5 text-sm leading-relaxed text-[#4b433a]">
-                      {skill.description}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-2">
-                  <div className="h-2 w-full overflow-hidden rounded-[1px] border border-[#1f1b16]/15 bg-[#ece4d6]">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.proficiency}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.9, delay: 0.1, ease: EASE_OUT }}
-                      className="h-full bg-[#1f1b16]"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-xs font-bold leading-snug text-[#1f1b16] sm:text-sm">
+                        {name}
+                      </h3>
+                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-[#a27b54]">
+                        {group.code} / {group.short.slice(3)}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ))}
         </motion.div>
       </AnimatePresence>
 
       {/* Principles Strip */}
-      <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-[#cbc1b2] pt-8">
+      <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#cbc1b2] pt-6">
         <span className="mr-2 text-xs uppercase tracking-[0.12em] text-[#a27b54]">
           Principles:
         </span>

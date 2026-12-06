@@ -9,24 +9,24 @@ import Henry, {
 import type { HenryExperience, HenryNavItem } from "@/components/ui/henry";
 
 const EXPERIENCE: Record<string, HenryExperience> = {
-  product: {
-    label: "Product Systems",
-    role: "Product Engineer — SaaS & AI Pipelines",
-    period: "2024 – Present",
+  gsoc: {
+    label: "GirlScript Summer of Code",
+    role: "Contributor — Open Source",
+    period: "May 2026 – Present",
     chip: "bg-nb-tag-freelance",
     dot: "bg-nb-dot-freelance",
   },
-  startup: {
-    label: "Product-Led Startup",
-    role: "Senior Frontend Engineer — Billing & Scale",
-    period: "2023 – 2024",
+  shaibya: {
+    label: "Shaibya Solutions",
+    role: "Full-Stack Developer Intern — Full-Stack & GenAI",
+    period: "May – Aug 2026",
     chip: "bg-nb-tag-startup",
     dot: "bg-nb-dot-startup",
   },
-  studio: {
-    label: "Digital Studio",
-    role: "Frontend Developer — 15+ Shipped Engines",
-    period: "2022 – 2023",
+  teenvolve: {
+    label: "Teenvolve",
+    role: "Community Management Lead — Freelance",
+    period: "Jan – Jun 2023",
     chip: "bg-nb-tag-studio",
     dot: "bg-nb-dot-studio",
   },
@@ -46,6 +46,8 @@ export default function HeroNotebook({ modelSrc }: { modelSrc?: string }) {
   return (
     <Henry
       greeting="Hi, I’m Abhinay."
+      rollingNames={["Abhinay", "Xeno", "Abhi", "Rasgulla"]}
+      rollingIntervalMs={2000}
       label="PRODUCT ENGINEER • INDIA / REMOTE"
       headline={
         <>
@@ -57,10 +59,10 @@ export default function HeroNotebook({ modelSrc }: { modelSrc?: string }) {
       description={
         <>
           Crafting fast, tactile web experiences across{" "}
-          <ExperienceBadge item={EXPERIENCE.product} />,{" "}
+          <ExperienceBadge item={EXPERIENCE.gsoc} />,{" "}
           <SoftBreak />
-          <ExperienceBadge item={EXPERIENCE.startup} />, and{" "}
-          <ExperienceBadge item={EXPERIENCE.studio} /> — where{" "}
+          <ExperienceBadge item={EXPERIENCE.shaibya} />, and{" "}
+          <ExperienceBadge item={EXPERIENCE.teenvolve} /> — where{" "}
           <NoWrap>creativity meets code.</NoWrap>
         </>
       }

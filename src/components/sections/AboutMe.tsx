@@ -71,26 +71,29 @@ const WHAT_I_BRING = [
 
 const EXPERIENCE_LOG = [
   {
-    year: "PRESENT",
-    role: "Product Engineer",
-    company: "Building Scalable Products",
-    desc: "Architecting high-fidelity frontend systems and AI integration pipelines for modern SaaS infrastructure.",
+    year: "MAY 2026 — PRESENT",
+    duration: "8 mos",
+    role: "Contributor",
+    company: "GirlScript Summer of Code",
+    desc: "Contributing to open-source codebases through feature pull requests, bug fixes, and collaborative engineering reviews.",
     chip: "bg-[#efdfbf]",
     dot: "bg-[#c99a45]",
   },
   {
-    year: "2023",
-    role: "Senior Frontend Engineer",
-    company: "Product-Led Startup",
-    desc: "Scale lead for enterprise billing dashboards. Optimized visual logic and hardened state management for high-load platforms.",
+    year: "MAY — AUG 2026",
+    duration: "4 mos · Internship · Nagpur (Hybrid)",
+    role: "Full-Stack Developer Intern",
+    company: "Shaibya Solutions",
+    desc: "Focused on Full-Stack Development and Generative AI Development across end-to-end web workflows.",
     chip: "bg-[#f0cfc6]",
     dot: "bg-[#cf5f4c]",
   },
   {
-    year: "2022",
-    role: "Frontend Developer",
-    company: "Digital Studio",
-    desc: "Deployed 15+ high-performance business engines. Focused on motion physics and pixel-accurate design translation.",
+    year: "JAN — JUN 2023",
+    duration: "6 mos · Freelance · India (Remote)",
+    role: "Community Management Lead",
+    company: "Teenvolve",
+    desc: "Led remote community engagement, outreach workflows, and coordination across freelance initiatives.",
     chip: "bg-[#d6dcdf]",
     dot: "bg-[#6f7d86]",
   },
@@ -263,7 +266,7 @@ export default function AboutMe() {
           <div>
             <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.12em] text-[#a27b54]">
               <span>EXPERIENCE LOG</span>
-              <span className="text-[#4b433a]">2022 — PRESENT</span>
+              <span className="text-[#4b433a]">2023 — PRESENT</span>
             </div>
             <div className="nb-card divide-y divide-[#cbc1b2]">
               {EXPERIENCE_LOG.map((entry) => (
@@ -271,10 +274,15 @@ export default function AboutMe() {
                   key={entry.year + entry.role}
                   className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-6"
                 >
-                  <div className="flex shrink-0 items-center gap-2.5 sm:w-44">
-                    <span className={`h-2 w-2 rounded-full ${entry.dot}`} />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#a27b54]">
-                      {entry.year}
+                  <div className="flex shrink-0 flex-col gap-1 sm:w-48">
+                    <div className="flex items-center gap-2.5">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${entry.dot}`} />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#a27b54]">
+                        {entry.year}
+                      </span>
+                    </div>
+                    <span className="pl-4.5 text-[11px] text-[#7c6e5d]">
+                      {entry.duration}
                     </span>
                   </div>
                   <div className="flex-1">

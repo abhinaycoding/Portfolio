@@ -173,6 +173,10 @@ export interface HenryCursor {
 export interface HenryProps {
   /** Greeting typed on load, then docked into the nav. Empty skips the typing. */
   greeting?: string
+  /** Optional rolling names cycled inside `greeting` once the full hero is visible (first entry matches name in greeting). */
+  rollingNames?: string[]
+  /** Cycle interval in milliseconds for `rollingNames`. Default 2000. */
+  rollingIntervalMs?: number
   /** Small uppercase label above the headline. */
   label?: string
   /** Headline content; use `<br />` and `MarkerHighlight` inside it. */
@@ -513,12 +517,12 @@ const HENRY_CSS = `
   }
 
   .nb-body {
-    padding-top: 44px;
-    padding-bottom: 32px;
+    padding-top: 32px;
+    padding-bottom: 24px;
   }
 
   .nb-status {
-    margin-top: 24px;
+    margin-top: 22px;
   }
 }
 
@@ -1007,6 +1011,8 @@ type Resolved = {
 type HenryContextType = {
   cfg: Resolved
   greeting: string
+  rollingNames: string[]
+  rollingIntervalMs: number
   nav: HenryNavItem[]
   avatars: HenryAvatar[]
   avatarSize: number
@@ -1376,7 +1382,53 @@ const TypedGreeting = ({ onDone }: { onDone: () => void }) => {
   )
 }
 
-const Navbar = ({ docked }: { docked: boolean }) => {
+const RollingGreeting = () => {
+  const { greeting, rollingNames, rollingIntervalMs, reduce } = useHenry()
+  const [index, setIndex] = useState(0)
+
+  const anchor = rollingNames[0] ?? ''
+  const anchorPos = anchor ? greeting.indexOf(anchor) : -1
+  const canRoll = !reduce && rollingNames.length > 1 && anchorPos !== -1
+
+  useEffect(() => {
+    if (!canRoll) return
+    const timer = window.setInterval(() => {
+      setIndex(prev => (prev + 1) % rollingNames.length)
+    }, rollingIntervalMs)
+    return () => window.clearInterval(timer)
+  }, [canRoll, rollingNames.length, rollingIntervalMs])
+
+  if (!canRoll) {
+    return <>{greeting}</>
+  }
+
+  const prefix = greeting.slice(0, anchorPos)
+  const suffix = greeting.slice(anchorPos + anchor.length)
+  const currentName = rollingNames[index] ?? anchor
+
+  return (
+    <span aria-label={greeting} aria-live='off' className='inline-flex items-center whitespace-nowrap leading-[1.35]'>
+      <span className='whitespace-pre leading-[1.35]'>{prefix}</span>
+      <span className='relative inline-flex h-[1.35em] items-center overflow-hidden'>
+        <AnimatePresence mode='wait' initial={false}>
+          <m.span
+            key={currentName}
+            initial={{ y: '100%', opacity: 0 }}
+            animate={{ y: '0%', opacity: 1 }}
+            exit={{ y: '-100%', opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className='inline-block whitespace-nowrap leading-[1.35]'
+          >
+            {currentName}
+          </m.span>
+        </AnimatePresence>
+      </span>
+      {suffix && <span className='leading-[1.35]'>{suffix}</span>}
+    </span>
+  )
+}
+
+const Navbar = ({ docked, heroVisible }: { docked: boolean; heroVisible: boolean }) => {
   const { greeting, nav, cfg } = useHenry()
   const TIMING = cfg.timing
   const listRef = useRef<HTMLUListElement>(null)
@@ -1407,13 +1459,19 @@ const Navbar = ({ docked }: { docked: boolean }) => {
       <div className='nb-nav-row flex items-center justify-between gap-4 sm:gap-6'>
         <span className='min-h-[1.5em]'>
           {docked && greeting && (
-            <m.span
-              layoutId='nb-greeting'
-              transition={{ layout: { duration: TIMING.dock, ease: EASE_IN_OUT } }}
-              className='nb-greeting inline-block font-bold'
-            >
-              {greeting}
-            </m.span>
+            !heroVisible ? (
+              <m.span
+                layoutId='nb-greeting'
+                transition={{ layout: { duration: TIMING.dock, ease: EASE_IN_OUT } }}
+                className='nb-greeting inline-block font-bold'
+              >
+                {greeting}
+              </m.span>
+            ) : (
+              <span className='nb-greeting inline-block font-bold'>
+                <RollingGreeting />
+              </span>
+            )
           )}
         </span>
 
@@ -2049,6 +2107,8 @@ const SketchVideo = ({ sectionRef, started, introDone, onIntroDone }: SketchProp
 
 export function Henry({
   greeting = '',
+  rollingNames = [],
+  rollingIntervalMs = 2000,
   label = '',
   headline,
   description,
@@ -2103,6 +2163,8 @@ export function Henry({
     () => ({
       cfg,
       greeting,
+      rollingNames,
+      rollingIntervalMs,
       nav,
       avatars,
       avatarSize,
@@ -2110,11 +2172,12 @@ export function Henry({
       stampAsset: stamp ? { src: stamp.src, width: stamp.width, height: stamp.height, animatedSignature: stamp.animatedSignature } : undefined,
       reduce
     }),
-    [cfg, greeting, nav, avatars, avatarSize, sketch, stamp, reduce]
+    [cfg, greeting, rollingNames, rollingIntervalMs, nav, avatars, avatarSize, sketch, stamp, reduce]
   )
 
   // With reduced motion, or no greeting, there is no typing: the greeting starts in the nav
   const docked = typed || reduce || !greeting
+  const heroVisible = docked && ((copyDone && (!showSketch || sketchIntroDone)) || failsafeUnlocked)
 
   // Track when the hero copy lines finish revealing after docking
   useEffect(() => {
@@ -2222,7 +2285,10 @@ export function Henry({
               style={dialVars}
               data-docked={docked ? '' : undefined}
               data-pixel-cursor={finePointer ? '' : undefined}
-              className='nb-paper relative isolate flex min-h-dvh w-full flex-col overflow-clip lg:h-dvh lg:min-h-160'
+              className={cn(
+                'nb-paper relative isolate flex w-full flex-col overflow-clip lg:h-dvh lg:min-h-160',
+                !docked && 'min-h-dvh'
+              )}
             >
               {showSketch && (
                 <SketchVideo
@@ -2235,7 +2301,7 @@ export function Henry({
 
               {/* One group, so the typed greeting inside the content can glide into the nav's copy */}
               <LayoutGroup>
-                <Navbar docked={docked} />
+                <Navbar docked={docked} heroVisible={heroVisible} />
                 <HeroContent
                   greetingNode={!docked && <TypedGreeting onDone={() => setTyped(true)} />}
                   label={label}
@@ -2246,17 +2312,6 @@ export function Henry({
                   secondaryAction={secondaryAction}
                 />
               </LayoutGroup>
-
-              <div className='nb-gutter nb-enter mt-auto pb-7 pt-2 lg:hidden' style={order(5)}>
-                <a
-                  href='#about'
-                  style={{ pointerEvents: introUnlocked ? 'auto' : 'none' }}
-                  className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[#a27b54]'
-                >
-                  <span>Scroll to explore</span>
-                  <span aria-hidden>↓</span>
-                </a>
-              </div>
 
               {finePointer && <PixelCursor areaRef={sectionRef} />}
             </section>

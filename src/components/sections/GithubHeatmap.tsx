@@ -13,10 +13,10 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: "bg-[#ece4d6] border-[#1f1b16]/10",
-  1: "bg-[#efdfbf] border-[#c99a45]/35",
-  2: "bg-[#f6c462] border-[#c99a45]/45",
-  3: "bg-[#ffae21] border-[#a27b54]/50",
-  4: "bg-[#1f1b16] border-[#1f1b16]",
+  1: "bg-[#cfe5c8] border-[#5a9a4e]/30",
+  2: "bg-[#8ec97e] border-[#4b8a3f]/40",
+  3: "bg-[#5a9a4e] border-[#3d7333]/55",
+  4: "bg-[#2b5e27] border-[#1d441b]",
 };
 
 const MONTHS = [

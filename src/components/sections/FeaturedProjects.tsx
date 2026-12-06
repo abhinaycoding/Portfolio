@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { siGithub } from "simple-icons";
 import {
   NotebookHighlight,
   NotebookSectionHeader,
@@ -34,26 +35,15 @@ const PROJECTS = [
     dot: "bg-[#cf5f4c]",
   },
   {
-    title: "Veltrix Labs",
-    subtitle: "Digital Future Collective",
-    desc: "A digital product agency collective building the future of web experiences. High-fidelity branding meets sophisticated frontend engineering for startups.",
-    tech: ["GSAP", "Next.js", "WebGL Logic", "Premium UI"],
-    metrics: ["Agency Grade", "Custom Motion"],
+    title: "StellarHUB",
+    subtitle: "Stellar Testnet Console",
+    desc: "A developer control panel built for the Stellar Testnet. Surfaces trustlines, live Horizon ledger streams, and multi-hop DEX path payments with Freighter wallet signing.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Stellar SDK"],
+    metrics: ["Testnet DEX", "Soroban"],
     year: "2026",
-    link: "https://veltrixlabs.vercel.app/",
+    link: "https://stellar-hub-sandy.vercel.app",
     chip: "bg-[#d6dcdf]",
     dot: "bg-[#6f7d86]",
-  },
-  {
-    title: "YouthForce Security",
-    subtitle: "Enterprise Defense Systems",
-    desc: "Professional security infrastructure engineered for high-load operational monitoring, multi-layered defense coordination, and real-time response tracking.",
-    tech: ["Vercel Edge", "Next.js", "Security Ops", "Scalable Systems"],
-    metrics: ["Client Work", "Ops Ready"],
-    year: "2026",
-    link: "https://client-work-1-rose.vercel.app/",
-    chip: "bg-[#efdfbf]",
-    dot: "bg-[#c99a45]",
   },
 ];
 
@@ -151,6 +141,48 @@ export default function FeaturedProjects() {
             </div>
           </motion.a>
         ))}
+
+        {/* Explore More on GitHub */}
+        <motion.a
+          href="https://github.com/abhinaycoding?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT }}
+          className="nb-card group flex flex-col items-start justify-between gap-4 border-dashed bg-[#faf6ee]/80 p-6 sm:flex-row sm:items-center sm:px-8 sm:py-6"
+        >
+          <div className="flex items-center gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#1f1b16]/15 bg-[#f1ebe1] transition-transform duration-200 group-hover:-translate-y-0.5">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5 text-[#1f1b16]"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d={siGithub.path} />
+              </svg>
+            </span>
+            <div>
+              <p className="text-base font-bold text-[#1f1b16] sm:text-lg">
+                Explore more projects on GitHub
+              </p>
+              <p className="text-xs uppercase tracking-[0.1em] text-[#a27b54]">
+                @abhinaycoding · Repositories &amp; experiments
+              </p>
+            </div>
+          </div>
+
+          <span className="nb-pen-link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1f1b16]">
+            View GitHub
+            <ArrowUpRight
+              className="h-4 w-4 text-[#a27b54] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1f1b16]"
+              strokeWidth={1.8}
+            />
+            <PenUnderline className="nb-pen-underline" />
+          </span>
+        </motion.a>
       </div>
     </section>
   );
