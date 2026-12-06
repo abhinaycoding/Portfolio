@@ -192,7 +192,7 @@ export default function TechnicalSkills() {
                 <span className="text-[#4b433a]">{group.items.length} ITEMS</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-3.5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {group.items.map((name, i) => (
                   <motion.div
                     key={name}
@@ -203,18 +203,23 @@ export default function TechnicalSkills() {
                       delay: i * 0.025,
                       ease: EASE_OUT,
                     }}
-                    className="nb-card group flex items-center gap-3.5 p-3.5 sm:p-4"
+                    className="nb-card group flex flex-col items-start gap-2.5 overflow-hidden p-3 sm:flex-row sm:items-center sm:gap-3.5 sm:p-4"
                   >
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#1f1b16]/15 bg-[#f1ebe1] transition-transform duration-200 group-hover:-translate-y-0.5"
-                    >
-                      <TechLogo name={name} className="h-6 w-6" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs font-bold leading-snug text-[#1f1b16] sm:text-sm">
+                    <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:shrink-0">
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[#1f1b16]/15 bg-[#f1ebe1] transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-11 sm:w-11"
+                      >
+                        <TechLogo name={name} className="h-5 w-5 sm:h-6 sm:w-6" />
+                      </span>
+                      <span className="text-[10px] uppercase tracking-[0.08em] text-[#a27b54] sm:hidden">
+                        {group.code}
+                      </span>
+                    </div>
+                    <div className="w-full min-w-0 flex-1">
+                      <h3 className="break-words text-xs font-bold leading-snug text-[#1f1b16] sm:text-sm">
                         {name}
                       </h3>
-                      <p className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-[#a27b54]">
+                      <p className="mt-0.5 hidden text-[10px] uppercase tracking-[0.08em] text-[#a27b54] sm:block">
                         {group.code} / {group.short.slice(3)}
                       </p>
                     </div>

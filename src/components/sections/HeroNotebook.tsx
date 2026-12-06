@@ -8,25 +8,25 @@ import Henry, {
 } from "@/components/ui/henry";
 import type { HenryExperience, HenryNavItem } from "@/components/ui/henry";
 
-const EXPERIENCE: Record<string, HenryExperience> = {
-  gsoc: {
-    label: "GirlScript Summer of Code",
-    role: "Contributor — Open Source",
-    period: "May 2026 – Present",
+const FOCUS_AREAS: Record<string, HenryExperience> = {
+  fullstack: {
+    label: "Full-Stack Systems",
+    role: "Next.js, React, TypeScript & Node.js",
+    period: "End-to-End",
     chip: "bg-nb-tag-freelance",
     dot: "bg-nb-dot-freelance",
   },
-  shaibya: {
-    label: "Shaibya Solutions",
-    role: "Full-Stack Developer Intern — Full-Stack & GenAI",
-    period: "May – Aug 2026",
+  ai: {
+    label: "Generative AI",
+    role: "Applied LLM Workflows & Smart UX",
+    period: "AI Systems",
     chip: "bg-nb-tag-startup",
     dot: "bg-nb-dot-startup",
   },
-  teenvolve: {
-    label: "Teenvolve",
-    role: "Community Management Lead — Freelance",
-    period: "Jan – Jun 2023",
+  web3: {
+    label: "Web3 & Realtime",
+    role: "Solidity, Stellar SDK & SpacetimeDB",
+    period: "On-Chain",
     chip: "bg-nb-tag-studio",
     dot: "bg-nb-dot-studio",
   },
@@ -58,12 +58,12 @@ export default function HeroNotebook({ modelSrc }: { modelSrc?: string }) {
       }
       description={
         <>
-          Crafting fast, tactile web experiences across{" "}
-          <ExperienceBadge item={EXPERIENCE.gsoc} />,{" "}
+          Engineering fast, tactile software across{" "}
+          <ExperienceBadge item={FOCUS_AREAS.fullstack} />,{" "}
           <SoftBreak />
-          <ExperienceBadge item={EXPERIENCE.shaibya} />, and{" "}
-          <ExperienceBadge item={EXPERIENCE.teenvolve} /> — where{" "}
-          <NoWrap>creativity meets code.</NoWrap>
+          <ExperienceBadge item={FOCUS_AREAS.ai} />, and{" "}
+          <ExperienceBadge item={FOCUS_AREAS.web3} /> — built to{" "}
+          <NoWrap>ship cleanly, not just demo.</NoWrap>
         </>
       }
       primaryAction={{ label: "Selected Work", href: "#projects" }}

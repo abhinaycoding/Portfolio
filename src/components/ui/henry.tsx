@@ -507,25 +507,6 @@ const HENRY_CSS = `
   padding-block: clamp(32px, 6dvh, 72px);
 }
 
-@media (max-width: 1023px) {
-  .nb-nav {
-    padding-top: 20px;
-  }
-
-  .nb-nav-row {
-    min-height: 2.5em;
-  }
-
-  .nb-body {
-    padding-top: 32px;
-    padding-bottom: 24px;
-  }
-
-  .nb-status {
-    margin-top: 22px;
-  }
-}
-
 .nb-label {
   display: flex;
   align-items: center;
@@ -555,6 +536,47 @@ const HENRY_CSS = `
 .nb-status {
   margin-top: clamp(36px, 8dvh, 96px);
   font-size: 0.9em;
+}
+
+@media (max-width: 1023px) {
+  .nb-nav {
+    padding-top: 20px;
+  }
+
+  .nb-nav-row {
+    min-height: 2.5em;
+  }
+
+  .nb-body {
+    padding-top: 16px;
+    padding-bottom: 0;
+  }
+
+  .nb-title {
+    margin-top: 18px;
+    font-size: clamp(2.2rem, 1.25rem + 4.2vw, 3.05rem);
+    line-height: 1.1;
+  }
+
+  .nb-lede {
+    margin-top: 22px;
+    font-size: 0.975rem;
+    line-height: 2;
+  }
+
+  .nb-actions {
+    margin-top: 28px;
+  }
+
+  .nb-status {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .nb-button {
+    padding: 0.85em 1.4em;
+  }
 }
 
 .nb-marker {
@@ -1625,48 +1647,53 @@ const HeroContent = ({ greetingNode, label, headline, description, status, prima
   const { avatars } = useHenry()
 
   return (
-    <div className='nb-body nb-gutter relative z-10 flex items-start lg:flex-1 lg:items-center'>
-      <div className='relative w-full lg:w-[58%] xl:w-[54%]'>
-        {greetingNode}
+    <div className='nb-body nb-gutter relative z-10 flex flex-1 flex-col lg:flex-row lg:items-center'>
+      <div className='flex w-full flex-1 flex-col justify-between lg:block lg:w-[58%] lg:flex-none xl:w-[54%]'>
+        <div className='relative my-auto py-4 lg:my-0 lg:py-0'>
+          {greetingNode}
 
-        {label && (
-          <p className='nb-label nb-enter text-nb-label uppercase' style={order(0)}>
-            {label}
-          </p>
-        )}
+          {label && (
+            <p className='nb-label nb-enter text-nb-label uppercase' style={order(0)}>
+              {label}
+            </p>
+          )}
 
-        {headline && (
-          <h1 className='nb-title nb-enter text-nb-ink font-bold' style={order(1)}>
-            {headline}
-          </h1>
-        )}
+          {headline && (
+            <h1 className='nb-title nb-enter text-nb-ink font-bold' style={order(1)}>
+              {headline}
+            </h1>
+          )}
 
-        {description && (
-          <p className='nb-lede nb-enter text-nb-muted' style={order(2)}>
-            {description}
-          </p>
-        )}
+          {description && (
+            <p className='nb-lede nb-enter text-nb-muted' style={order(2)}>
+              {description}
+            </p>
+          )}
 
-        {(primaryAction || secondaryAction) && (
-          <div className='nb-actions nb-enter flex flex-wrap items-center gap-x-10 gap-y-4' style={order(3)}>
-            {primaryAction && (
-              <a href={primaryAction.href} data-cursor='cta' className='nb-button'>
-                {primaryAction.label}
-                <span aria-hidden className='nb-button-arrow'>
-                  ↗
-                </span>
-              </a>
-            )}
-            {secondaryAction && (
-              <a href={secondaryAction.href} data-cursor='cta' className='nb-link text-nb-ink'>
-                {secondaryAction.label}
-                <PenUnderline className='nb-underline' />
-              </a>
-            )}
-          </div>
-        )}
+          {(primaryAction || secondaryAction) && (
+            <div className='nb-actions nb-enter flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-10 sm:gap-y-4' style={order(3)}>
+              {primaryAction && (
+                <a href={primaryAction.href} data-cursor='cta' className='nb-button'>
+                  {primaryAction.label}
+                  <span aria-hidden className='nb-button-arrow'>
+                    ↗
+                  </span>
+                </a>
+              )}
+              {secondaryAction && (
+                <a href={secondaryAction.href} data-cursor='cta' className='nb-link text-nb-ink'>
+                  {secondaryAction.label}
+                  <PenUnderline className='nb-underline' />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
 
-        <div className='nb-status nb-enter flex items-center gap-5' style={order(4)}>
+        <div
+          className='nb-status nb-enter flex items-center gap-5 border-t border-[#cbc1b2]/80 pt-4 pb-6 lg:border-0 lg:p-0'
+          style={order(4)}
+        >
           {avatars.length > 0 && (
             <>
               <AvatarStack />
@@ -2285,10 +2312,7 @@ export function Henry({
               style={dialVars}
               data-docked={docked ? '' : undefined}
               data-pixel-cursor={finePointer ? '' : undefined}
-              className={cn(
-                'nb-paper relative isolate flex w-full flex-col overflow-clip lg:h-dvh lg:min-h-160',
-                !docked && 'min-h-dvh'
-              )}
+              className='nb-paper relative isolate flex min-h-dvh w-full flex-col overflow-clip lg:h-dvh lg:min-h-160'
             >
               {showSketch && (
                 <SketchVideo

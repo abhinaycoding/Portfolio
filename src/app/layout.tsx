@@ -8,9 +8,9 @@ export const metadata: Metadata = {
     "Abhinay Nachankar — Product Engineer designing and building fast, memorable web systems and digital products.",
   icons: {
     icon: [
-      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
     ],
-    shortcut: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=3",
   },
 };
 
